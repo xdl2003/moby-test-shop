@@ -3,54 +3,117 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Moby Demo Store — Everyday Coffee & Essentials</title>
-  <meta name="description" content="Minimal demo storefront for Triple Whale Custom MSP & Moby Creative testing." />
+  <title>ODDLY USEFUL LAB — Anti-Boring Desk & Life Gadgets</title>
+  <meta name="description" content="Playful, weirdly practical desk & life gadgets built for high-hook creative ads." />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #faf9f6; color: #1d1d1f; }
-    header { padding: 28px 24px; border-bottom: 1px solid #e5e5e5; background: #fff; display: flex; justify-content: space-between; align-items: center; }
-    main { max-width: 980px; margin: 32px auto; padding: 0 24px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-    .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; }
+    :root { --bg: #0f1115; --card: #171a21; --border: #272c38; --text: #f5f7fa; --muted: #a1a8b8; --accent: #ff5e3a; --accent2: #5eead4; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    header { padding: 24px 32px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 800; letter-spacing: 0.08em; font-size: 18px; }
+    .tag { font-size: 12px; color: var(--accent2); border: 1px solid #244b48; padding: 4px 10px; border-radius: 999px; }
+    main { max-width: 1080px; margin: 40px auto; padding: 0 24px 64px; }
+    h1 { font-size: 36px; margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 32px; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
     .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .card-body { padding: 16px; }
-    .price { font-weight: 600; color: #0b57d0; margin: 8px 0; }
-    a.btn { display: inline-block; margin-top: 8px; padding: 8px 14px; background: #1d1d1f; color: #fff; text-decoration: none; border-radius: 8px; font-size: 14px; }
+    .body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px; }
+    h2 { font-size: 19px; margin: 0 0 8px; line-height: 1.3; }
+    .price { font-size: 20px; font-weight: 700; color: var(--accent2); margin: 4px 0 10px; }
+    .desc { font-size: 14px; color: var(--muted); line-height: 1.5; margin: 0 0 16px; flex: 1; }
+    .btn { display: inline-block; text-align: center; padding: 10px 14px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px; }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ODDLY USEFUL LAB Featured Gadgets",
+    "itemListElement": [
+      {
+        "@type": "Product",
+        "sku": "OUL-BOSS-KEY-01",
+        "name": "Slam-It Giant Boss Key (USB-C Panic Enter)",
+        "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85",
+        "description": "Oversized foam-cushioned giant Enter key. One slam instantly minimizes Slack/games and opens a realistic Q4 Excel spreadsheet.",
+        "offers": { "@type": "Offer", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      },
+      {
+        "@type": "Product",
+        "sku": "OUL-KARMA-CLICK-02",
+        "name": "Cyber Karma +1 Mechanical Fidget Fish",
+        "image": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=900&q=85",
+        "description": "Hot-swappable mechanical switch desk clicker with crisp OLED Karma +1 counter. Survive 3-hour all-hands meetings with inner peace.",
+        "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      },
+      {
+        "@type": "Product",
+        "sku": "OUL-MOON-LEV-03",
+        "name": "Zero-Gravity Levitating Moon Lamp",
+        "image": "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=900&q=85",
+        "description": "3D-printed lunar orb that floats and spins silently in mid-air via magnetic levitation. Three warm-to-cool moonlight modes.",
+        "offers": { "@type": "Offer", "price": "89.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      },
+      {
+        "@type": "Product",
+        "sku": "OUL-CAT-ASTRO-04",
+        "name": "Meowstronaut Bubble Capsule Cat Backpack",
+        "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85",
+        "description": "Panoramic space-helmet carrier with dual-fan silent ventilation so your cat can judge strangers from orbit.",
+        "offers": { "@type": "Offer", "price": "68.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
-    <strong>Moby Demo Store</strong>
-    <span>Minimal Test Storefront</span>
+    <div class="brand">ODDLY USEFUL LAB</div>
+    <div class="tag">Built for Scroll-Stopping Ads</div>
   </header>
   <main>
-    <h1>Featured Products</h1>
-    <p>Clean everyday essentials for product feed and creative testing.</p>
+    <h1>Weirdly Useful Desk &amp; Life Gadgets</h1>
+    <p class="sub">Zero boring mugs. Four high-hook products engineered to test Moby Creative Mode.</p>
     <div class="grid">
-      <article class="card" id="prod-tumbler">
-        <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80" alt="Insulated Ceramic Travel Tumbler" />
-        <div class="card-body">
-          <h2>Insulated Ceramic Travel Tumbler</h2>
-          <div class="price">$34.00</div>
-          <p>Double-wall stainless steel tumbler with ceramic interior coating. Keeps coffee hot for 6 hours.</p>
-          <a class="btn" href="#prod-tumbler">View Product</a>
+      <article class="card" id="boss-key">
+        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85" alt="Slam-It Giant Boss Key" />
+        <div class="body">
+          <span class="badge">Office Survival · Bestseller</span>
+          <h2>Slam-It Giant Boss Key (USB-C Panic Enter)</h2>
+          <div class="price">$39.00</div>
+          <p class="desc">Oversized plush-foam Enter key. One dramatic slam hides your tabs and pulls up a convincing Q4 forecast spreadsheet in 0.1s.</p>
+          <a class="btn" href="#boss-key">Add to Cart</a>
         </div>
       </article>
-      <article class="card" id="prod-dripper">
-        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Glass Pour-Over Coffee Dripper Set" />
-        <div class="card-body">
-          <h2>Glass Pour-Over Coffee Dripper Set</h2>
-          <div class="price">$48.00</div>
-          <p>Borosilicate glass carafe and precision cone dripper for clean, balanced morning pour-overs.</p>
-          <a class="btn" href="#prod-dripper">View Product</a>
+      <article class="card" id="karma-fish">
+        <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=900&q=85" alt="Cyber Karma +1 Mechanical Fidget Fish" />
+        <div class="body">
+          <span class="badge">Stress Relief · Viral</span>
+          <h2>Cyber Karma +1 Mechanical Fidget Fish</h2>
+          <div class="price">$29.00</div>
+          <p class="desc">Thocky mechanical switch desk clicker with an OLED "Karma +1" counter. Tap through endless Zoom meetings without losing your mind.</p>
+          <a class="btn" href="#karma-fish">Add to Cart</a>
         </div>
       </article>
-      <article class="card" id="prod-beans">
-        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80" alt="Single-Origin Ethiopian Roast Beans" />
-        <div class="card-body">
-          <h2>Single-Origin Ethiopian Roast Beans</h2>
-          <div class="price">$22.00</div>
-          <p>Light-medium washed roast with bright jasmine, bergamot, and white peach tasting notes. 340g bag.</p>
-          <a class="btn" href="#prod-beans">View Product</a>
+      <article class="card" id="levitating-moon">
+        <img src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=900&q=85" alt="Zero-Gravity Levitating Moon Lamp" />
+        <div class="body">
+          <span class="badge">Desk Flex · Gift Pick</span>
+          <h2>Zero-Gravity Levitating Moon Lamp</h2>
+          <div class="price">$89.00</div>
+          <p class="desc">3D-printed lunar orb that floats and spins silently above a walnut base. Instant conversation starter on every video call.</p>
+          <a class="btn" href="#levitating-moon">Add to Cart</a>
+        </div>
+      </article>
+      <article class="card" id="cat-astronaut">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85" alt="Meowstronaut Bubble Capsule Cat Backpack" />
+        <div class="body">
+          <span class="badge">Pet Tech · High CTR</span>
+          <h2>Meowstronaut Bubble Capsule Cat Backpack</h2>
+          <div class="price">$68.00</div>
+          <p class="desc">Panoramic astronaut-visor pet carrier with whisper-quiet airflow so your cat can judge pedestrians in total comfort.</p>
+          <a class="btn" href="#cat-astronaut">Add to Cart</a>
         </div>
       </article>
     </div>
